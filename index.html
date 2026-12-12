@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teo Envía · Teodoro</title>
+<script>try{if(localStorage.getItem('teodoro_tema')==='claro')document.documentElement.classList.add('tema-claro')}catch(e){}</script>
+<style>
+:root{
+  --ink:#0a0f1e; --panel:rgba(255,255,255,.045); --panel2:rgba(255,255,255,.08); --borde:rgba(255,255,255,.10);
+  --texto:#e8ecf6; --suave:#a9b3c9; --dorado:#f59e0b; --cian:#06b6d4; --azul:#2563eb;
+  --verde:#22c55e; --amarillo:#eab308; --rojo:#ef4444; --gris:#64748b;
+  --verde-bg:rgba(34,197,94,.13); --amarillo-bg:rgba(234,179,8,.14); --rojo-bg:rgba(239,68,68,.14);
+  --radio:14px; --sombra:0 10px 30px rgba(0,0,0,.35);
+  --fuente: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+html.tema-claro{
+  --ink:#e8dfc8; --panel:#fbf7ee; --panel2:#f3ecdc; --borde:#d6c9ab; --texto:#2b2016; --suave:#6b5a45;
+  --dorado:#a66a00; --cian:#0e7490; --azul:#1d4ed8; --sombra:0 6px 18px rgba(70,51,31,.15);
+  --verde-bg:#e3f4e1; --amarillo-bg:#fbf0cc; --rojo-bg:#f9dddd;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ink);color:var(--texto);font-family:var(--fuente);font-size:15px;line-height:1.45}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:22px 22px}
+html.tema-claro body::before{background-image:radial-gradient(rgba(70,51,31,.10) 1px,transparent 1px)}
+a{color:var(--cian)}
+button{font-family:inherit;font-size:14px;cursor:pointer;border-radius:10px;border:1px solid var(--borde);background:var(--panel2);color:var(--texto);padding:8px 14px;transition:.15s}
+button:hover:not(:disabled){filter:brightness(1.15);transform:translateY(-1px)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.pri{background:linear-gradient(135deg,var(--azul),var(--cian));border:0;color:#fff;font-weight:600}
+button.oro{background:var(--dorado);border:0;color:#1b1203;font-weight:700}
+button.ok{background:var(--verde);border:0;color:#062b12;font-weight:600}
+button.mini{padding:4px 9px;font-size:12.5px;border-radius:8px}
+input,select,textarea{font-family:inherit;font-size:14.5px;color:var(--texto);background:rgba(0,0,0,.25);border:1px solid var(--borde);border-radius:9px;padding:8px 10px;width:100%}
+html.tema-claro input,html.tema-claro select,html.tema-claro textarea{background:#fff}
+textarea{min-height:170px;resize:vertical;line-height:1.4}
+label{display:block;font-size:12.5px;color:var(--suave);font-weight:600;letter-spacing:.02em}
+label>input,label>select,label>textarea{margin-top:4px}
+
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;padding:12px 22px;
+  background:rgba(10,15,30,.78);backdrop-filter:blur(12px);border-bottom:1px solid var(--borde)}
+html.tema-claro .top{background:#46331f;color:#f5ecd8}
+.logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:20px;color:#1b1203;
+  background:linear-gradient(135deg,var(--dorado),#fcd34d);box-shadow:0 4px 14px rgba(245,158,11,.35)}
+.titulo b{font-size:19px;letter-spacing:.01em}
+.titulo small{display:block;color:var(--suave);font-size:12.5px}
+html.tema-claro .titulo small{color:#e0d2b4}
+html.tema-claro .paso{color:#e0d2b4;border-color:rgba(245,236,216,.35)}
+html.tema-claro .paso.hecho{color:#9be3a9;border-color:#9be3a9}
+.pasos{display:flex;gap:6px;margin-left:auto}
+.paso{padding:6px 12px;border-radius:999px;font-size:13px;border:1px solid var(--borde);color:var(--suave)}
+.paso.act{background:var(--dorado);color:#1b1203;border-color:transparent;font-weight:700}
+.paso.hecho{color:var(--verde);border-color:var(--verde)}
+.top .icon{background:transparent;border:1px solid var(--borde);color:inherit;padding:7px 10px}
+main{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:22px}
+.panel{background:var(--panel);border:1px solid var(--borde);border-radius:var(--radio);padding:20px;backdrop-filter:blur(10px);box-shadow:var(--sombra)}
+.grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}
+@media(max-width:980px){.grid2{grid-template-columns:1fr}}
+h2{font-size:18px;margin:0 0 4px}
+.sub{color:var(--suave);font-size:13.5px;margin:0 0 14px}
+.drop{border:2px dashed var(--borde);border-radius:var(--radio);padding:34px 18px;text-align:center;transition:.2s;cursor:pointer}
+.drop.sobre{border-color:var(--cian);background:rgba(6,182,212,.07)}
+.drop .big{font-size:40px}
+.archivos{margin:14px 0 0;padding:0;list-style:none}
+.archivos li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;background:var(--panel2);margin-bottom:6px;font-size:14px}
+.archivos li .n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.archivos li .p{color:var(--suave);font-size:12.5px}
+.fila{display:flex;gap:12px;align-items:end;flex-wrap:wrap}
+.fila>*{flex:1;min-width:160px}
+.espacio{height:12px}
+.aviso{padding:12px 14px;border-radius:11px;background:var(--amarillo-bg);border:1px solid rgba(234,179,8,.35);font-size:14px;margin-bottom:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.aviso.info{background:rgba(6,182,212,.10);border-color:rgba(6,182,212,.35)}
+.ayuda{font-size:12.5px;color:var(--suave);margin-top:6px}
+.vars code{background:var(--panel2);padding:1px 6px;border-radius:6px;font-size:12px;cursor:pointer}
+
+/* progreso */
+.prog{margin-top:18px}
+.barra{height:12px;border-radius:999px;background:var(--panel2);overflow:hidden}
+.barra>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--azul),var(--cian));transition:width .3s}
+.prog .txt{display:flex;justify-content:space-between;font-size:13.5px;color:var(--suave);margin-top:8px}
+
+/* revisión */
+.resumen{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--borde);background:var(--panel2);font-size:13.5px;cursor:pointer;user-select:none}
+.chip.act{outline:2px solid var(--dorado)}
+.chip .d{width:9px;height:9px;border-radius:50%}
+.d.v{background:var(--verde)}.d.a{background:var(--amarillo)}.d.r{background:var(--rojo)}.d.ap{background:var(--cian)}.d.g{background:var(--gris)}
+.buscar{max-width:280px}
+.acciones-lote{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.card{background:var(--panel);border:1px solid var(--borde);border-left:5px solid var(--gris);border-radius:var(--radio);margin-bottom:14px;box-shadow:var(--sombra)}
+.card.sev-v{border-left-color:var(--verde)} .card.sev-a{border-left-color:var(--amarillo)} .card.sev-r{border-left-color:var(--rojo)}
+.card.est-aprobado{border-left-color:var(--cian)}
+.card.est-descartado{opacity:.55}
+.card-top{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--borde);flex-wrap:wrap}
+.num{font-weight:800;color:var(--dorado);font-size:15px}
+.badge{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--panel2)}
+.badge.v{background:var(--verde-bg);color:var(--verde)}.badge.a{background:var(--amarillo-bg);color:var(--amarillo)}.badge.r{background:var(--rojo-bg);color:var(--rojo)}
+.badge.ap{background:rgba(6,182,212,.15);color:var(--cian)}
+html.tema-claro .badge.a{color:#8a6400} html.tema-claro .badge.v{color:#166534}
+.origen{color:var(--suave);font-size:12.5px}
+.card-top .acts{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.card-body{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;padding:14px}
+@media(max-width:900px){.card-body{grid-template-columns:1fr}}
+.cab{width:100%;border-radius:10px;border:1px solid var(--borde);background:#fff;cursor:zoom-in;display:block}
+.sincab{display:grid;place-items:center;height:160px;border:1px dashed var(--borde);border-radius:10px;color:var(--suave);font-size:13.5px;text-align:center;padding:10px}
+.form{display:flex;flex-direction:column;gap:10px}
+.form .dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form input.cambiado{border-color:var(--cian)}
+.lineaimg{width:100%;max-height:64px;object-fit:contain;object-position:left;background:#fff;border-radius:8px;border:1px solid var(--borde);margin-top:6px}
+.conf{font-weight:700;font-size:11.5px;padding:1px 7px;border-radius:999px;margin-left:6px}
+.conf.alta{background:var(--verde-bg);color:var(--verde)}.conf.media{background:var(--amarillo-bg);color:var(--amarillo)}.conf.humano{background:rgba(6,182,212,.15);color:var(--cian)}
+.alertas{display:flex;flex-direction:column;gap:5px}
+.al{font-size:13px;padding:6px 10px;border-radius:8px;display:flex;gap:8px;align-items:center}
+.al.r{background:var(--rojo-bg)}.al.a{background:var(--amarillo-bg)}.al.i{background:var(--panel2);color:var(--suave)}
+.al .x{margin-left:auto;font-size:11.5px;padding:2px 7px}
+.tira{display:flex;gap:8px;overflow-x:auto;padding:10px 14px 14px;border-top:1px solid var(--borde)}
+.pg{flex:0 0 auto;width:78px;text-align:center;font-size:11.5px;color:var(--suave)}
+.pg img{width:78px;height:101px;object-fit:cover;border-radius:6px;border:1px solid var(--borde);background:#fff;cursor:pointer;display:block}
+.pg.fuera img{opacity:.25}
+.pg.fuera span{text-decoration:line-through}
+.pg .b{display:flex;gap:3px;justify-content:center;margin-top:3px}
+.pg .b button{padding:1px 5px;font-size:11px;border-radius:6px}
+.pg.firma img{outline:2px solid var(--dorado);outline-offset:1px}
+.vacio{padding:50px;text-align:center;color:var(--suave)}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:50;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.abierto{display:flex}
+.modal .caja{background:var(--ink);border:1px solid var(--borde);border-radius:16px;max-width:min(1100px,96vw);max-height:94vh;overflow:auto;padding:18px;box-shadow:var(--sombra);position:relative}
+html.tema-claro .modal .caja{background:#fbf7ee}
+.modal .cerrar{position:absolute;top:10px;right:10px}
+.visor canvas,.visor img{max-width:100%;background:#fff;border-radius:8px;display:block;margin:auto}
+.visor .nav{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:10px}
+.resumen-exp{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.resumen-exp div{background:var(--panel2);border-radius:10px;padding:10px;text-align:center}
+.resumen-exp b{display:block;font-size:22px}
+.oculto{display:none!important}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 18px;border-radius:12px;z-index:80;box-shadow:var(--sombra);font-size:14px;opacity:0;transition:.25s;pointer-events:none}
+.toast.ver{opacity:1}
+kbd{background:var(--panel2);border:1px solid var(--borde);border-radius:5px;padding:0 5px;font-size:12px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo">✉</div>
+  <div class="titulo"><b>Teo Envía</b><small>Separa, revisa y prepara envíos masivos de oficios escaneados</small></div>
+  <nav class="pasos">
+    <span class="paso act" id="p1">1 · Cargar</span>
+    <span class="paso" id="p2">2 · Revisar</span>
+    <span class="paso" id="p3">3 · Descargar</span>
+  </nav>
+  <button class="icon" id="btnTema" title="Modo claro / oscuro">🌓</button>
+  <a class="icon" href="https://www.sistemateodoro.app/" style="text-decoration:none;color:inherit;border:1px solid var(--borde);border-radius:10px;padding:7px 10px" title="Volver a Teodoro">⌂</a>
+</header>
+
+<main>
+  <div id="avisoGuardado" class="aviso info oculto"></div>
+
+  <!-- PASO 1 -->
+  <section id="paso1">
+    <div class="grid2">
+      <div class="panel">
+        <h2>Escaneos</h2>
+        <p class="sub">Arrastra los PDF tal como salen de la impresora (pueden ser varios). Todo se procesa en este computador: los documentos no se suben a ningún servidor.</p>
+        <div class="drop" id="drop">
+          <div class="big">📄</div>
+          <div><b>Arrastra aquí los PDF</b> o haz clic para elegirlos</div>
+          <div class="ayuda">Se quitan solas las hojas en blanco y se separa cada oficio con sus anexos.</div>
+          <input type="file" id="inpPdf" accept="application/pdf" multiple hidden>
+        </div>
+        <ul class="archivos" id="listaArch"></ul>
+        <div class="espacio"></div>
+        <div class="fila">
+          <label>Nombre de la tanda<input id="lote" placeholder="Ej: Respuestas Gabriel Bedoya"></label>
+          <div style="flex:0 0 auto"><button class="oro" id="btnProcesar" disabled>Procesar ▸</button></div>
+        </div>
+        <div class="prog oculto" id="prog">
+          <div class="barra"><i id="barra"></i></div>
+          <div class="txt"><span id="progTxt">Preparando…</span><span id="progEta"></span></div>
+          <div class="espacio"></div>
+          <button class="mini" id="btnCancelar">Cancelar</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Correo que se enviará</h2>
+        <p class="sub">Se guarda en este navegador para la próxima vez.</p>
+        <div class="fila">
+          <label>Buzón de envío
+            <select id="cfgCuenta">
+              <option>cobro.movilidad@bello.gov.co</option>
+              <option>remisionestransito@bello.gov.co</option>
+              <option value="__otro">Otro…</option>
+            </select>
+          </label>
+          <label>Tipo de envío
+            <select id="cfgTipo">
+              <option value="respuesta">Respuesta a derecho de petición</option>
+              <option value="prorroga">Prórroga de petición</option>
+              <option value="libre">Personalizado</option>
+            </select>
+          </label>
+        </div>
+        <label id="lblOtro" class="oculto" style="margin-top:10px">Otro buzón<input id="cfgOtro" placeholder="usuario@bello.gov.co"></label>
+        <div class="espacio"></div>
+        <label>Asunto<input id="cfgAsunto"></label>
+        <div class="espacio"></div>
+        <label>Texto del correo<textarea id="cfgCuerpo"></textarea></label>
+        <div class="ayuda vars">Campos que se reemplazan: <code>{NOMBRE}</code> <code>{RADICADO}</code> <code>{CEDULA}</code> <code>{CUENTA}</code> (clic para copiar)</div>
+        <div class="espacio"></div>
+        <div class="fila">
+          <label>Pausa entre correos (segundos)<input id="cfgPausa" type="number" min="1" max="30" value="4"></label>
+          <div class="ayuda" style="flex:2" id="libretaInfo"></div>
+        </div>
+        <div class="fila" style="margin-top:8px">
+          <div style="flex:0 0 auto;display:flex;gap:6px">
+            <button class="mini" id="btnLibExp" title="Guardar copia de los correos confirmados">Exportar libreta</button>
+            <button class="mini" id="btnLibImp">Importar libreta</button>
+            <input type="file" id="inpLib" accept="application/json" hidden>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PASO 2 -->
+  <section id="paso2" class="oculto">
+    <div class="panel" style="margin-bottom:16px">
+      <div class="resumen" id="resumen"></div>
+      <div class="fila">
+        <input class="buscar" id="buscar" placeholder="Buscar nombre, cédula, radicado o correo…">
+        <div class="acciones-lote">
+          <button class="ok" id="btnAprobarVerdes">✓ Aprobar todos los verdes</button>
+          <button id="btnNueva">+ Nueva tanda</button>
+          <button class="oro" id="btnExportar">Descargar paquete ▸</button>
+        </div>
+      </div>
+      <div class="ayuda" style="margin-top:8px">Atajos con una tarjeta seleccionada: <kbd>A</kbd> aprobar · <kbd>R</kbd> retener · <kbd>J</kbd>/<kbd>K</kbd> siguiente / anterior. Compara siempre el correo con la imagen recortada debajo del campo.</div>
+    </div>
+    <div id="lista"></div>
+  </section>
+</main>
+
+<!-- Visor -->
+<div class="modal" id="mVisor"><div class="caja visor">
+  <button class="cerrar mini" data-cerrar>✕ Cerrar</button>
+  <div id="visorCont"></div>
+  <div class="nav"><button id="vAnt">◂ Anterior</button><span id="vInfo"></span><button id="vSig">Siguiente ▸</button></div>
+</div></div>
+
+<!-- Exportar -->
+<div class="modal" id="mExp"><div class="caja" style="width:720px">
+  <button class="cerrar mini" data-cerrar>✕</button>
+  <h2>Descargar paquete de envío</h2>
+  <p class="sub">El paquete trae los PDF, la lista de correos y el programa de envío. Descomprímelo en el PC que tiene Outlook de escritorio y ejecuta primero <b>1_PRUEBA.bat</b>.</p>
+  <div class="resumen-exp" id="expResumen"></div>
+  <div id="expAvisos"></div>
+  <div class="panel" style="padding:12px;margin:10px 0">
+    <div><b>Desde:</b> <span id="expCuenta"></span></div>
+    <div><b>Asunto (ejemplo):</b> <span id="expAsunto"></span></div>
+  </div>
+  <div class="prog oculto" id="expProg"><div class="barra"><i id="expBarra"></i></div><div class="txt"><span id="expTxt"></span></div></div>
+  <div class="fila" style="margin-top:14px;justify-content:flex-end">
+    <div style="flex:0 0 auto"><button class="oro" id="btnGenerar">Generar ZIP ▸</button></div>
+  </div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script src="vendor/tesseract.min.js"></script>
+<script src="vendor/pdf-lib.min.js"></script>
+<script src="vendor/jszip.min.js"></script>
+<script src="teo-envia-extraer.js"></script>
+<script type="module">
+import * as pdfjsLib from './vendor/pdf.min.mjs';
+pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdf.worker.min.mjs', import.meta.url).href;
+const X = window.TeoExtraer;
+const VENDOR = new URL('./vendor/', import.meta.url).href;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DPI1 = 150, DPI2 = 250;
+const WL = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@._-';
+
+/* ---------------- Plantillas de correo ---------------- */
+const FIRMA = '\n\nAtentamente,\n\nDirección Administrativa de Ejecuciones Fiscales\nAlcaldía de Bello\n{CUENTA}';
+const PLANTILLAS = {
+  respuesta: { asunto: 'Respuesta a su derecho de petición - Radicado {RADICADO} - CC {CEDULA}',
+    cuerpo: 'Señor(a) {NOMBRE}:\n\nReciba un cordial saludo de la Dirección Administrativa de Ejecuciones Fiscales de la Alcaldía de Bello.\n\nAdjuntamos la respuesta a su derecho de petición radicado con el número {RADICADO}, junto con los documentos que la soportan.' + FIRMA },
+  prorroga: { asunto: 'Prórroga para dar respuesta a su petición - Radicado {RADICADO} - CC {CEDULA}',
+    cuerpo: 'Señor(a) {NOMBRE}:\n\nReciba un cordial saludo de la Dirección Administrativa de Ejecuciones Fiscales de la Alcaldía de Bello.\n\nEn atención a la petición radicada con el número {RADICADO}, adjuntamos el oficio en el que le informamos la prórroga del término para darle respuesta, de acuerdo con el parágrafo del artículo 14 de la Ley 1437 de 2011, sustituido por la Ley 1755 de 2015. En el documento encontrará los motivos y la fecha en que recibirá respuesta de fondo.' + FIRMA },
+  libre: { asunto: 'Dirección Administrativa de Ejecuciones Fiscales - Radicado {RADICADO}', cuerpo: 'Señor(a) {NOMBRE}:\n\n' + FIRMA.trim() }
+};
+
+/* ---------------- Almacenamiento local (IndexedDB) ---------------- */
+function idb() {
+  return new Promise((res, rej) => {
+    const r = indexedDB.open('teo-envia', 1);
+    r.onupgradeneeded = () => { const d = r.result; ['kv', 'archivos'].forEach(n => { if (!d.objectStoreNames.contains(n)) d.createObjectStore(n); }); };
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  });
+}
+async function idbOp(store, mode, fn) {
+  const d = await idb();
+  return new Promise((res, rej) => { const t = d.transaction(store, mode); const st = t.objectStore(store); const rq = fn(st);
+    t.oncomplete = () => res(rq && rq.result); t.onerror = () => rej(t.error); });
+}
+const idbPut = (s, k, v) => idbOp(s, 'readwrite', st => st.put(v, k));
+const idbGet = (s, k) => idbOp(s, 'readonly', st => st.get(k));
+const idbClear = s => idbOp(s, 'readwrite', st => st.clear());
+
+/* ---------------- Estado ---------------- */
+let S = null;            // proyecto: {lote, creado, files:[{name,size,pages}], pages:{}, packets:[]}
+let BYTES = [];          // ArrayBuffer por archivo
+const DOCS = [];         // documentos pdf.js
+let LIB = { correos: {}, cedulas: {} };
+let CFG = cargarCfg();
+let filtro = 'todos', textoBusqueda = '', cancelado = false, seleccion = null;
+let lineWorkers = null;
+
+function nuevoProyecto() { return { lote: '', creado: Date.now(), files: [], pages: {}, packets: [], seq: 0 }; }
+const pkey = (f, p) => f + ':' + p;
+let tGuardar = null;
+function guardar() { clearTimeout(tGuardar); tGuardar = setTimeout(() => { if (S) idbPut('kv', 'proyecto', S).catch(console.warn); }, 700); }
+function toast(m, ms = 2600) { const t = $('#toast'); t.textContent = m; t.classList.add('ver'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('ver'), ms); }
+
+/* ---------------- Configuración ---------------- */
+function cargarCfg() {
+  let c = {}; try { c = JSON.parse(localStorage.getItem('teo_envia_cfg') || '{}'); } catch (e) {}
+  const tipo = c.tipo || 'respuesta';
+  return { cuenta: c.cuenta || 'cobro.movilidad@bello.gov.co', tipo, asunto: c.asunto ?? PLANTILLAS[tipo].asunto,
+    cuerpo: c.cuerpo ?? PLANTILLAS[tipo].cuerpo, pausa: c.pausa || 4 };
+}
+function guardarCfg() { localStorage.setItem('teo_envia_cfg', JSON.stringify(CFG)); }
+function pintarCfg() {
+  const sel = $('#cfgCuenta'); const opts = [...sel.options].map(o => o.value || o.text);
+  if (opts.includes(CFG.cuenta)) { sel.value = CFG.cuenta; $('#lblOtro').classList.add('oculto'); }
+  else { sel.value = '__otro'; $('#cfgOtro').value = CFG.cuenta; $('#lblOtro').classList.remove('oculto'); }
+  $('#cfgTipo').value = CFG.tipo; $('#cfgAsunto').value = CFG.asunto; $('#cfgCuerpo').value = CFG.cuerpo; $('#cfgPausa').value = CFG.pausa;
+}
+$('#cfgCuenta').onchange = e => { if (e.target.value === '__otro') { $('#lblOtro').classList.remove('oculto'); $('#cfgOtro').focus(); } else { $('#lblOtro').classList.add('oculto'); CFG.cuenta = e.target.value; guardarCfg(); } };
+$('#cfgOtro').oninput = e => { CFG.cuenta = e.target.value.trim(); guardarCfg(); };
+$('#cfgTipo').onchange = e => { CFG.tipo = e.target.value; CFG.asunto = PLANTILLAS[CFG.tipo].asunto; CFG.cuerpo = PLANTILLAS[CFG.tipo].cuerpo; pintarCfg(); guardarCfg(); };
+$('#cfgAsunto').oninput = e => { CFG.asunto = e.target.value; guardarCfg(); };
+$('#cfgCuerpo').oninput = e => { CFG.cuerpo = e.target.value; guardarCfg(); };
+$('#cfgPausa').oninput = e => { CFG.pausa = Math.max(1, Math.min(30, +e.target.value || 4)); guardarCfg(); };
+document.querySelectorAll('.vars code').forEach(c => c.onclick = () => { navigator.clipboard?.writeText(c.textContent); toast('Copiado ' + c.textContent); });
+
+/* ---------------- Libreta de correos confirmados ---------------- */
+async function cargarLibreta() { try { LIB = (await idbGet('kv', 'libreta')) || LIB; } catch (e) {} pintarLibreta(); }
+function pintarLibreta() { const n = Object.keys(LIB.correos).length; $('#libretaInfo').textContent = n ? `Libreta: ${n} correos confirmados en envíos anteriores (se usan para corregir lecturas dudosas).` : 'La libreta de correos confirmados se llena sola cada vez que descargas un paquete.'; }
+function aprenderLibreta(pk) {
+  const c = pk.campos; if (!c.correo) return;
+  c.correo.split(/\s*,\s*/).forEach(e => { if (X.validarCorreo(e)) LIB.correos[e] = (LIB.correos[e] || 0) + 1; });
+  if (c.cedula) LIB.cedulas[c.cedula] = c.correo;
+}
+$('#btnLibExp').onclick = () => descargar(new Blob([JSON.stringify(LIB)], { type: 'application/json' }), 'libreta_correos_teo_envia.json');
+$('#btnLibImp').onclick = () => $('#inpLib').click();
+$('#inpLib').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { const j = JSON.parse(await f.text());
+  Object.assign(LIB.correos, j.correos || {}); Object.assign(LIB.cedulas, j.cedulas || {}); await idbPut('kv', 'libreta', LIB); pintarLibreta(); toast('Libreta importada'); } catch (err) { alert('Archivo no válido'); } e.target.value = ''; };
+
+/* ---------------- Paso 1: archivos ---------------- */
+const drop = $('#drop');
+drop.onclick = () => $('#inpPdf').click();
+drop.ondragover = e => { e.preventDefault(); drop.classList.add('sobre'); };
+drop.ondragleave = () => drop.classList.remove('sobre');
+drop.ondrop = e => { e.preventDefault(); drop.classList.remove('sobre'); agregarArchivos([...e.dataTransfer.files]); };
+$('#inpPdf').onchange = e => { agregarArchivos([...e.target.files]); e.target.value = ''; };
+let pendientes = [];
+async function agregarArchivos(fs) {
+  for (const f of fs) { if (!/pdf$/i.test(f.type) && !/\.pdf$/i.test(f.name)) continue; pendientes.push(f); }
+  pendientes.sort((a, b) => a.name.localeCompare(b.name, 'es', { numeric: true }));
+  pintarArchivos();
+}
+async function pintarArchivos() {
+  const ul = $('#listaArch'); ul.innerHTML = '';
+  pendientes.forEach((f, i) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<span>📄</span><span class="n">${esc(f.name)}</span><span class="p">${(f.size / 1048576).toFixed(1)} MB</span><button class="mini" title="Subir">▲</button><button class="mini" title="Quitar">✕</button>`;
+    const [up, rm] = li.querySelectorAll('button');
+    up.onclick = () => { if (i > 0) { [pendientes[i - 1], pendientes[i]] = [pendientes[i], pendientes[i - 1]]; pintarArchivos(); } };
+    rm.onclick = () => { pendientes.splice(i, 1); pintarArchivos(); };
+    ul.appendChild(li);
+  });
+  $('#btnProcesar').disabled = !pendientes.length;
+  if (!$('#lote').value && pendientes.length) $('#lote').value = 'Envío ' + new Date().toLocaleDateString('es-CO');
+}
+
+/* ---------------- Utilidades de imagen ---------------- */
+function lienzo(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+async function renderPagina(f, p, dpi) {
+  const doc = await obtenerDoc(f); const page = await doc.getPage(p);
+  const vp = page.getViewport({ scale: dpi / 72 }); const c = lienzo(Math.round(vp.width), Math.round(vp.height));
+  const ctx = c.getContext('2d', { willReadFrequently: true }); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+  await page.render({ canvasContext: ctx, viewport: vp }).promise; page.cleanup(); return c;
+}
+async function obtenerDoc(f) {
+  if (!DOCS[f]) DOCS[f] = await pdfjsLib.getDocument({ data: new Uint8Array(BYTES[f].slice(0)) }).promise;
+  return DOCS[f];
+}
+function tinta(c) {
+  const ctx = c.getContext('2d', { willReadFrequently: true }); const W = c.width, H = c.height;
+  const x0 = Math.round(W * .05), x1 = Math.round(W * .95), y0 = Math.round(H * .05), y1 = Math.round(H * .92);
+  const d = ctx.getImageData(x0, y0, x1 - x0, y1 - y0).data; let n = 0, k = 0;
+  for (let i = 0; i < d.length; i += 4 * 3) { k++; if (d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11 < 140) n++; }
+  return n / k;
+}
+function miniatura(c, w, q = .6) { const h = Math.round(c.height * w / c.width); const m = lienzo(w, h); m.getContext('2d').drawImage(c, 0, 0, w, h); return m.toDataURL('image/jpeg', q); }
+function recorte(c, x0, y0, x1, y1) { x0 = Math.max(0, Math.round(x0)); y0 = Math.max(0, Math.round(y0)); x1 = Math.min(c.width, Math.round(x1)); y1 = Math.min(c.height, Math.round(y1));
+  const r = lienzo(Math.max(1, x1 - x0), Math.max(1, y1 - y0)); r.getContext('2d').drawImage(c, x0, y0, x1 - x0, y1 - y0, 0, 0, x1 - x0, y1 - y0); return r; }
+function escalar(c, w) { if (c.width <= w) return c; const h = Math.round(c.height * w / c.width); const r = lienzo(w, h); r.getContext('2d').drawImage(c, 0, 0, w, h); return r; }
+// Quita el subrayado de los enlaces sin borrar los trazos que lo cruzan
+function quitarSubrayado(c) {
+  const ctx = c.getContext('2d', { willReadFrequently: true }); const W = c.width, H = c.height;
+  const img = ctx.getImageData(0, 0, W, H); const d = img.data; const osc = new Uint8Array(W * H);
+  for (let i = 0, j = 0; i < d.length; i += 4, j++) osc[j] = (d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11) < 150 ? 1 : 0;
+  const min = Math.round(W * .15), out = new Uint8Array(osc);
+  for (let y = 0; y < H; y++) { let x = 0; while (x < W) { if (osc[y * W + x]) { const s = x; while (x < W && osc[y * W + x]) x++;
+    if (x - s >= min) for (let xx = s; xx < x; xx++) { const up = osc[Math.max(0, y - 3) * W + xx], dn = osc[Math.min(H - 1, y + 3) * W + xx]; if (!(up && dn)) out[y * W + xx] = 0; } } else x++; } }
+  for (let j = 0, i = 0; j < out.length; j++, i += 4) { const v = out[j] ? 0 : 255; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; }
+  ctx.putImageData(img, 0, 0); return c;
+}
+function aplanar(blocks, H) {
+  const L = [];
+  (blocks || []).forEach(b => (b.paragraphs || []).forEach(p => (p.lines || []).forEach(l => {
+    if (l.bbox.y0 > H * .55) return;
+    L.push({ t: (l.text || '').trim(), b: [l.bbox.x0, l.bbox.y0, l.bbox.x1, l.bbox.y1], w: (l.words || []).map(w => ({ t: w.text, b: [w.bbox.x0, w.bbox.y0, w.bbox.x1, w.bbox.y1], c: Math.round(w.confidence) })) });
+  })));
+  return L;
+}
+
+/* ---------------- OCR ---------------- */
+const OPC = () => ({ workerPath: VENDOR + 'worker.min.js', corePath: VENDOR + 'tesseract-core', langPath: VENDOR + 'lang', gzip: false, workerBlobURL: false });
+async function trabajadoresLinea() {
+  if (lineWorkers) return lineWorkers;
+  const eng = await Tesseract.createWorker('eng', 1, OPC());
+  await eng.setParameters({ tessedit_pageseg_mode: '7', tessedit_char_whitelist: WL });
+  const spa = await Tesseract.createWorker('spa', 1, OPC());
+  await spa.setParameters({ tessedit_pageseg_mode: '7' });
+  lineWorkers = { eng, spa }; return lineWorkers;
+}
+
+$('#btnCancelar').onclick = () => { cancelado = true; $('#progTxt').textContent = 'Cancelando…'; };
+$('#btnProcesar').onclick = procesar;
+
+async function procesar() {
+  if (!pendientes.length) return;
+  cancelado = false; $('#btnProcesar').disabled = true; $('#prog').classList.remove('oculto');
+  const prog = (frac, txt, eta) => { $('#barra').style.width = (frac * 100).toFixed(1) + '%'; $('#progTxt').textContent = txt; $('#progEta').textContent = eta || ''; };
+  let sched = null, pageWorkers = [];
+  try {
+    S = nuevoProyecto(); S.lote = $('#lote').value.trim() || ('Envío ' + new Date().toLocaleDateString('es-CO'));
+    BYTES = []; DOCS.length = 0;
+    prog(0, 'Abriendo archivos…');
+    for (let i = 0; i < pendientes.length; i++) {
+      BYTES[i] = await pendientes[i].arrayBuffer();
+      const doc = await obtenerDoc(i);
+      S.files.push({ name: pendientes[i].name, size: pendientes[i].size, pages: doc.numPages });
+    }
+    await idbClear('archivos'); for (let i = 0; i < BYTES.length; i++) await idbPut('archivos', i, BYTES[i]);
+    const total = S.files.reduce((a, f) => a + f.pages, 0);
+    prog(0, 'Cargando el lector de texto (OCR)…');
+    const nW = Math.max(1, Math.min(3, (navigator.hardwareConcurrency || 2) - 1));
+    sched = Tesseract.createScheduler();
+    for (let i = 0; i < nW; i++) { const w = await Tesseract.createWorker('spa', 1, OPC()); await w.setParameters({ tessedit_pageseg_mode: '4' }); sched.addWorker(w); pageWorkers.push(w); }
+    // Paso A: leer todas las páginas
+    let hechas = 0; const t0 = Date.now(); const vuelo = new Set();
+    const eta = () => { if (hechas < 3) return ''; const ms = (Date.now() - t0) / hechas * (total - hechas); const m = Math.ceil(ms / 60000); return m > 1 ? `quedan ~${m} min` : 'menos de 1 min'; };
+    for (let f = 0; f < S.files.length; f++) {
+      for (let p = 1; p <= S.files[f].pages; p++) {
+        if (cancelado) throw new Error('cancelado');
+        const c = await renderPagina(f, p, DPI1);
+        const rec = { f, p, ink: +tinta(c).toFixed(4), W: c.width, H: c.height, thumb: miniatura(c, 90) };
+        rec.blank = rec.ink <= 0.003; S.pages[pkey(f, p)] = rec;
+        if (rec.blank) { hechas++; prog(hechas / total, `Archivo ${f + 1}/${S.files.length} · página ${p} de ${S.files[f].pages} (en blanco)`, eta()); continue; }
+        const job = sched.addJob('recognize', c, {}, { text: true, blocks: true }).then(r => {
+          rec.text = r.data.text || ''; rec.lineas = aplanar(r.data.blocks, rec.H);
+          const arriba = rec.lineas.map(l => l.t).join('\n');
+          rec.oficio = X.esOficio(arriba); rec.firma = X.esFirma(rec.text); rec.arriba = arriba;
+          hechas++; prog(hechas / total, `Archivo ${f + 1}/${S.files.length} · leyendo página ${p} de ${S.files[f].pages}`, eta());
+        });
+        vuelo.add(job); job.finally(() => vuelo.delete(job));
+        if (vuelo.size >= nW * 2) await Promise.race(vuelo);
+      }
+    }
+    await Promise.all(vuelo);
+    await sched.terminate(); sched = null; pageWorkers = [];
+    // Paso B: separar en respuestas
+    segmentar();
+    // Paso C: leer en detalle el encabezado de cada respuesta
+    const pks = S.packets.filter(k => !k.sinOficio);
+    for (let i = 0; i < pks.length; i++) {
+      if (cancelado) throw new Error('cancelado');
+      prog(i / pks.length, `Leyendo datos del oficio ${i + 1} de ${pks.length} (nombre, cédula, correo, radicado)…`);
+      await analizarPaquete(pks[i]);
+    }
+    prog(1, 'Listo');
+    revisarDuplicados(); guardar();
+    irPaso(2);
+  } catch (e) {
+    if (e.message === 'cancelado') { toast('Proceso cancelado'); $('#prog').classList.add('oculto'); }
+    else { console.error(e); alert('Ocurrió un error procesando los PDF:\n' + e.message); }
+  } finally {
+    if (sched) try { await sched.terminate(); } catch (e) {}
+    $('#btnProcesar').disabled = !pendientes.length;
+  }
+}
+
+function paginasArchivo(f) { const out = []; for (let p = 1; p <= S.files[f].pages; p++) out.push(S.pages[pkey(f, p)]); return out; }
+function nuevoPaquete(pages, extra = {}) { return Object.assign({ id: ++S.seq, pages: pages.map(g => ({ f: g.f, p: g.p, x: false })), estado: 'pendiente', campos: { nombre: '', cedula: '', correo: '', radicado: '' }, notas: [], ignorar: [], conf: 'media' }, extra); }
+function segmentar() {
+  S.packets = [];
+  for (let f = 0; f < S.files.length; f++) {
+    let cur = null;
+    for (const pg of paginasArchivo(f)) {
+      if (pg.blank) continue;
+      if (pg.oficio) { cur = nuevoPaquete([pg]); S.packets.push(cur); }
+      else if (cur && !cur.sinOficio) cur.pages.push({ f: pg.f, p: pg.p, x: false });
+      else { if (!cur || !cur.sinOficio) { cur = nuevoPaquete([], { sinOficio: true, estado: 'retenido' }); S.packets.push(cur); } cur.pages.push({ f: pg.f, p: pg.p, x: false }); }
+    }
+  }
+}
+
+async function analizarPaquete(pk) {
+  const first = pk.pages[0]; const pg = S.pages[pkey(first.f, first.p)];
+  pk.sinOficio = false; pk.notas = [];
+  const base = X.extraer(pg.arriba || pg.text || '');
+  const pos = X.analizarPosiciones(pg.lineas || [], pg.W, pg.H);
+  const c = await renderPagina(first.f, first.p, DPI2); const k = DPI2 / DPI1;
+  // Imagen del encabezado
+  pk.imgCab = escalar(recorte(c, c.width * .03, c.height * .02, c.width * .97, c.height * .36), 1000).toDataURL('image/jpeg', .72);
+  const W = await trabajadoresLinea();
+  // Nombre
+  let nombre = pos.nombre || base.nombre;
+  if (pos.rectNombre) {
+    const r = pos.rectNombre; const lc = recorte(c, r[0] * k - 6, r[1] * k - 8, r[2] * k, r[3] * k + 8);
+    const t = X.limpiarNombre((await W.spa.recognize(lc)).data.text);
+    if (t.replace(/[^A-ZÁÉÍÓÚÑ]/g, '').length >= 6) nombre = t;
+  }
+  // Correo
+  let correos = base.correo ? base.correo.split(/\s*,\s*/).map(X.limpiarLineaCorreo) : [];
+  let conf = 'media', linea = '';
+  if (pos.rectCorreo) {
+    const r = pos.rectCorreo; const lc = recorte(c, r[0] * k - 4, r[1] * k, r[2] * k, r[3] * k);
+    pk.imgCorreo = lc.toDataURL('image/jpeg', .8);
+    quitarSubrayado(lc);
+    linea = X.limpiarLineaCorreo((await W.eng.recognize(lc)).data.text);
+    if (X.validarCorreo(linea)) {
+      if (correos.length && correos[0] === linea) conf = 'alta';
+      if (!correos.length) correos = [linea]; else correos[0] = linea;
+    }
+  }
+  correos = correos.filter((e, i) => e && (i === 0 || X.validarCorreo(e)));
+  // Libreta de correos confirmados
+  if (correos[0]) {
+    if (LIB.correos[correos[0]]) conf = 'alta';
+    else {
+      let mejor = null, md = 9;
+      for (const e of Object.keys(LIB.correos)) { if (e.split('@')[1] !== correos[0].split('@')[1]) continue; const d = X.distancia(e, correos[0]); if (d < md) { md = d; mejor = e; } }
+      if (mejor && md <= 2) { pk.notas.push({ t: 'a', m: `Se ajustó a un correo ya confirmado antes (la lectura fue ${correos[0]})` }); correos[0] = mejor; conf = 'media'; }
+    }
+  }
+  base.notas.forEach(n => { if (!/@ no se ley/.test(n) || conf !== 'alta') pk.notas.push({ t: 'a', m: n }); });
+  pk.campos = { nombre, cedula: base.cedula, correo: correos.join(', '), radicado: base.radicado };
+  pk.ocr = { ...pk.campos };
+  pk.conf = correos.length ? conf : 'media';
+  if (base.cedula && LIB.cedulas[base.cedula] && LIB.cedulas[base.cedula] !== pk.campos.correo) pk.sugerido = LIB.cedulas[base.cedula];
+  // Firmas y anexos
+  const firmas = pk.pages.filter(g => S.pages[pkey(g.f, g.p)]?.firma).length;
+  const conResol = pk.pages.some(g => /RESOLUCI[OÓ]N\s+No|POR MEDIO DE LA CUAL|RESUELVE/i.test(S.pages[pkey(g.f, g.p)]?.text || ''));
+  if (firmas > 1 && !conResol) pk.notas.push({ t: 'a', m: `Hay ${firmas} hojas con firma: revise que no haya dos respuestas pegadas` });
+  if (pk.pages.length > 1 && base.cedula) {
+    const resto = pk.pages.slice(1).map(g => S.pages[pkey(g.f, g.p)]?.text || '').join(' ').replace(/\D/g, '');
+    pk.anexosOk = resto.includes(base.cedula);
+  }
+}
+
+/* ---------------- Validación ---------------- */
+function revisarDuplicados() {
+  const vistos = {}, porCorreo = {};
+  S.packets.forEach(pk => {
+    pk.dup = null; if (pk.sinOficio || pk.estado === 'descartado') return;
+    const c = pk.campos; const k = (c.radicado || '') + '|' + (c.cedula || '');
+    if (c.radicado && vistos[k]) pk.dup = vistos[k]; else if (c.radicado) vistos[k] = pk.id;
+    (c.correo || '').split(/\s*,\s*/).filter(Boolean).forEach(e => { porCorreo[e] = (porCorreo[e] || 0) + 1; });
+  });
+  S.packets.forEach(pk => { pk.repetido = Math.max(0, ...(pk.campos.correo || '').split(/\s*,\s*/).filter(Boolean).map(e => porCorreo[e] || 0)); });
+}
+function evaluar(pk) {
+  const R = [], A = [], I = [], c = pk.campos, ig = pk.ignorar || [];
+  if (pk.sinOficio) R.push({ m: 'Estas páginas no tienen oficio de encabezado (puede faltar la primera hoja). Únalas a otra respuesta o descártelas.' });
+  else {
+    const correos = (c.correo || '').split(/\s*,\s*/).filter(Boolean);
+    if (!correos.length) R.push({ m: 'Sin correo' });
+    correos.forEach(e => { if (!X.validarCorreo(e)) R.push({ m: `Correo no válido: ${e}` }); });
+    if (correos.some(e => /@bello\.gov\.co$/i.test(e)) && !ig.includes('alcaldia')) R.push({ m: 'El correo es de la propia Alcaldía', ig: 'alcaldia' });
+    if (correos.some(e => /@(gmial|gamil|hotmial|hotmal)\.|\.con$|\.comx$/.test(e))) A.push({ m: 'Dominio del correo sospechoso' });
+    if (pk.dup && !ig.includes('dup')) { const o = S.packets.findIndex(x => x.id === pk.dup) + 1; R.push({ m: `Mismo radicado y cédula que la respuesta #${o}`, ig: 'dup' }); }
+    if (correos.length && pk.conf === 'media') A.push({ m: 'Compare el correo con la imagen: la lectura no es 100 % segura' });
+    if (!c.nombre) A.push({ m: 'Falta el nombre' });
+    if (!c.cedula) A.push({ m: 'Falta la cédula' });
+    if (!c.radicado) A.push({ m: 'Falta el radicado' });
+    else if (c.radicado.split(/\s+y\s+/).some(r => r.replace(/\D/g, '').length !== 11)) A.push({ m: 'El radicado no tiene 11 dígitos (revise el oficio)' });
+    (pk.notas || []).forEach(n => (n.t === 'a' ? A : I).push({ m: n.m }));
+    if (pk.sugerido) A.push({ m: `Esta cédula usó antes el correo ${pk.sugerido}`, usar: pk.sugerido });
+    if (pk.repetido > 1) I.push({ m: `Este correo recibe ${pk.repetido} envíos en la tanda` });
+    if (pk.anexosOk === false) I.push({ m: 'No se encontró la cédula en los anexos (revíselos si hay dudas)' });
+  }
+  const sev = R.length ? 'r' : A.length ? 'a' : 'v';
+  return { R, A, I, sev };
+}
+
+/* ---------------- Paso 2: revisión ---------------- */
+function irPaso(n) {
+  ['#paso1', '#paso2'].forEach((s, i) => $(s).classList.toggle('oculto', i + 1 !== n));
+  $('#p1').className = 'paso ' + (n === 1 ? 'act' : 'hecho'); $('#p2').className = 'paso ' + (n === 2 ? 'act' : n > 2 ? 'hecho' : ''); $('#p3').className = 'paso';
+  if (n === 2) { pintarResumen(); pintarLista(); }
+  window.scrollTo(0, 0);
+}
+function estadoVisual(pk) { const ev = evaluar(pk); if (pk.estado === 'aprobado') return 'ap'; if (pk.estado === 'descartado') return 'g'; if (pk.estado === 'retenido' || ev.sev === 'r') return 'r'; return ev.sev; }
+function conteos() {
+  const c = { todos: 0, v: 0, a: 0, r: 0, ap: 0, g: 0 };
+  S.packets.forEach(pk => { c.todos++; c[estadoVisual(pk)]++; }); return c;
+}
+function pintarResumen() {
+  const c = conteos();
+  const items = [['todos', '', `Todas <b>${c.todos}</b>`], ['v', 'v', `Listas <b>${c.v}</b>`], ['a', 'a', `Por revisar <b>${c.a}</b>`], ['r', 'r', `Retenidas <b>${c.r}</b>`], ['ap', 'ap', `Aprobadas <b>${c.ap}</b>`], ['g', 'g', `Descartadas <b>${c.g}</b>`]];
+  $('#resumen').innerHTML = `<b style="margin-right:6px">${esc(S.lote)}</b>` + items.map(([k, d, t]) => `<span class="chip ${filtro === k ? 'act' : ''}" data-f="${k}">${d ? `<i class="d ${d}"></i>` : ''}${t}</span>`).join('');
+  $('#btnAprobarVerdes').disabled = !c.v;
+  $('#btnExportar').textContent = `Descargar paquete (${c.ap}) ▸`; $('#btnExportar').disabled = !c.ap;
+}
+$('#resumen').onclick = e => { const ch = e.target.closest('.chip'); if (!ch) return; filtro = ch.dataset.f; pintarResumen(); pintarLista(); };
+$('#buscar').oninput = e => { textoBusqueda = e.target.value.toLowerCase().trim(); pintarLista(); };
+
+function pintarLista() {
+  const cont = $('#lista');
+  const vis = S.packets.map((pk, i) => [pk, i]).filter(([pk]) => {
+    if (filtro !== 'todos' && estadoVisual(pk) !== filtro) return false;
+    if (textoBusqueda) { const c = pk.campos; if (![c.nombre, c.cedula, c.radicado, c.correo].join(' ').toLowerCase().includes(textoBusqueda)) return false; }
+    return true;
+  });
+  cont.innerHTML = vis.length ? vis.map(([pk, i]) => htmlTarjeta(pk, i)).join('') : '<div class="vacio">No hay respuestas en este filtro.</div>';
+}
+function htmlTarjeta(pk, i) {
+  const ev = evaluar(pk), sv = estadoVisual(pk), c = pk.campos;
+  const etq = { v: 'Lista', a: 'Por revisar', r: 'Retenida', ap: 'Aprobada', g: 'Descartada' }[sv];
+  const arch = [...new Set(pk.pages.map(g => S.files[g.f].name))].join(' + ');
+  const rango = pk.pages.length ? `pág. ${pk.pages[0].p}–${pk.pages[pk.pages.length - 1].p}` : '';
+  const conf = pk.correoHumano ? '<span class="conf humano">corregido a mano</span>' : (c.correo ? `<span class="conf ${pk.conf}">${pk.conf === 'alta' ? 'lectura segura' : 'verificar'}</span>` : '');
+  const al = [...ev.R.map(a => ['r', a]), ...ev.A.map(a => ['a', a]), ...ev.I.map(a => ['i', a])].map(([t, a]) =>
+    `<div class="al ${t}">${t === 'r' ? '⛔' : t === 'a' ? '⚠️' : 'ℹ️'} <span>${esc(a.m)}</span>${a.ig ? `<button class="mini x" data-act="ignorar" data-ig="${a.ig}">Ignorar</button>` : ''}${a.usar ? `<button class="mini x" data-act="usar" data-v="${esc(a.usar)}">Usar ese</button>` : ''}</div>`).join('');
+  const puedeAprobar = !ev.R.length && pk.estado !== 'aprobado';
+  const tira = pk.pages.map((g, j) => { const pg = S.pages[pkey(g.f, g.p)];
+    return `<div class="pg ${g.x ? 'fuera' : ''} ${pg?.firma ? 'firma' : ''}"><img loading="lazy" src="${pg?.thumb || ''}" data-act="ver" data-j="${j}" title="${esc(S.files[g.f].name)} · pág. ${g.p}${pg?.firma ? ' · hoja con firma' : ''}"><span>p. ${g.p}</span>
+      <div class="b">${j > 0 ? `<button data-act="dividir" data-j="${j}" title="Empezar aquí una respuesta nueva">✂</button>` : ''}<button data-act="quitarpag" data-j="${j}" title="${g.x ? 'Volver a incluir' : 'No incluir esta hoja'}">${g.x ? '↺' : '⊘'}</button></div></div>`; }).join('');
+  const izq = pk.imgCab ? `<img class="cab" src="${pk.imgCab}" data-act="zoom" alt="Encabezado escaneado">` : `<div class="sincab">${pk.sinOficio ? 'Sin oficio de encabezado' : 'Sin imagen'}</div>`;
+  return `<article class="card sev-${ev.sev} est-${pk.estado}" id="pk${pk.id}" data-id="${pk.id}" tabindex="0">
+    <div class="card-top"><span class="num">#${i + 1}</span><span class="badge ${sv}">${etq}</span><span class="origen">${esc(arch)} · ${rango} · ${pk.pages.filter(g => !g.x).length} hojas</span>
+      <div class="acts">
+        <button class="mini" data-act="unirAnt" title="Pegar estas hojas al final de la respuesta anterior">⤒ Unir con anterior</button>
+        ${pk.estado === 'aprobado' ? `<button class="mini" data-act="pendiente">Quitar aprobación</button>` : `<button class="mini ok" data-act="aprobar" ${puedeAprobar ? '' : 'disabled title="Corrija primero lo que está en rojo"'}>✓ Aprobar</button>`}
+        ${pk.estado === 'retenido' && !pk.sinOficio ? `<button class="mini" data-act="pendiente">Liberar</button>` : `<button class="mini" data-act="retener">⏸ Retener</button>`}
+        ${pk.estado === 'descartado' ? `<button class="mini" data-act="pendiente">Recuperar</button>` : `<button class="mini" data-act="descartar" title="No enviar ni incluir">🗑</button>`}
+      </div></div>
+    <div class="card-body"><div>${izq}</div>
+      <div class="form">
+        ${pk.sinOficio ? '' : `
+        <label>Nombre<input data-k="nombre" value="${esc(c.nombre)}" class="${c.nombre !== pk.ocr?.nombre ? 'cambiado' : ''}"></label>
+        <div class="dos"><label>Cédula / NIT<input data-k="cedula" value="${esc(c.cedula)}" inputmode="numeric"></label>
+        <label>Radicado de entrada<input data-k="radicado" value="${esc(c.radicado)}"></label></div>
+        <label>Correo ${conf}<input data-k="correo" value="${esc(c.correo)}" spellcheck="false">
+          ${pk.imgCorreo ? `<img class="lineaimg" src="${pk.imgCorreo}" alt="Línea del correo en el oficio">` : ''}</label>`}
+        <div class="alertas">${al}</div>
+      </div></div>
+    <div class="tira">${tira}</div>
+  </article>`;
+}
+function repintar(pk) {
+  revisarDuplicados();
+  const el = document.getElementById('pk' + pk.id); const i = S.packets.indexOf(pk);
+  if (el && i >= 0) { const tmp = document.createElement('div'); tmp.innerHTML = htmlTarjeta(pk, i); el.replaceWith(tmp.firstElementChild); }
+  pintarResumen(); guardar();
+}
+$('#lista').addEventListener('input', e => {
+  const inp = e.target.closest('input[data-k]'); if (!inp) return;
+  const pk = paquete(inp); const k = inp.dataset.k; let v = inp.value;
+  if (k === 'cedula') v = v.replace(/\D/g, '');
+  if (k === 'correo') { v = v.toLowerCase().replace(/\s*[;,]\s*/g, ', ').replace(/\s+/g, ' '); pk.correoHumano = true; }
+  pk.campos[k] = k === 'nombre' ? v.toUpperCase() : v.trim();
+  if (pk.estado === 'aprobado') pk.estado = 'pendiente';
+  clearTimeout(inp._t); inp._t = setTimeout(() => { const pos = inp.selectionStart; repintar(pk); const n = document.querySelector(`#pk${pk.id} input[data-k="${k}"]`); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (er) {} } }, 650);
+});
+function paquete(el) { const id = +el.closest('.card').dataset.id; return S.packets.find(p => p.id === id); }
+$('#lista').addEventListener('click', async e => {
+  const b = e.target.closest('[data-act]'); const card = e.target.closest('.card'); if (card) seleccion = +card.dataset.id;
+  if (!b) return; const pk = paquete(b); const act = b.dataset.act;
+  if (act === 'aprobar') { pk.estado = 'aprobado'; repintar(pk); siguiente(pk); }
+  else if (act === 'retener') { pk.estado = 'retenido'; repintar(pk); }
+  else if (act === 'pendiente') { pk.estado = pk.sinOficio ? 'retenido' : 'pendiente'; repintar(pk); }
+  else if (act === 'descartar') { pk.estado = 'descartado'; repintar(pk); }
+  else if (act === 'ignorar') { pk.ignorar = [...(pk.ignorar || []), b.dataset.ig]; repintar(pk); }
+  else if (act === 'usar') { pk.campos.correo = b.dataset.v; pk.correoHumano = true; pk.sugerido = null; repintar(pk); }
+  else if (act === 'zoom') abrirImagen(pk.imgCab);
+  else if (act === 'ver') abrirVisor(pk, +b.dataset.j);
+  else if (act === 'quitarpag') { const g = pk.pages[+b.dataset.j]; g.x = !g.x; repintar(pk); }
+  else if (act === 'dividir') await dividir(pk, +b.dataset.j);
+  else if (act === 'unirAnt') unirAnterior(pk);
+});
+function siguiente(pk) { const cards = [...document.querySelectorAll('#lista .card')]; const i = cards.findIndex(c => +c.dataset.id === pk.id); const n = cards[i + 1]; if (n) { n.focus({ preventScroll: true }); n.scrollIntoView({ behavior: 'smooth', block: 'start' }); seleccion = +n.dataset.id; } }
+async function dividir(pk, j) {
+  const nuevas = pk.pages.splice(j); const nv = nuevoPaquete([]); nv.pages = nuevas;
+  S.packets.splice(S.packets.indexOf(pk) + 1, 0, nv);
+  toast('Leyendo la nueva respuesta…');
+  const pg = S.pages[pkey(nuevas[0].f, nuevas[0].p)];
+  if (pg && !pg.blank) { try { await analizarPaquete(nv); } catch (er) { console.warn(er); } } else nv.sinOficio = true;
+  if (pk.pages.length) await analizarPaqueteSiFalta(pk);
+  revisarDuplicados(); pintarResumen(); pintarLista(); guardar();
+  document.getElementById('pk' + nv.id)?.scrollIntoView({ block: 'center' });
+}
+async function analizarPaqueteSiFalta(pk) { if (!pk.imgCab && !pk.sinOficio) await analizarPaquete(pk); }
+function unirAnterior(pk) {
+  const i = S.packets.indexOf(pk); if (i <= 0) { toast('No hay una respuesta anterior'); return; }
+  const prev = S.packets[i - 1];
+  if (!confirm(`¿Pegar las ${pk.pages.length} hojas de esta tarjeta al final de la respuesta anterior (#${i})?`)) return;
+  prev.pages.push(...pk.pages); S.packets.splice(i, 1);
+  if (prev.estado === 'aprobado') prev.estado = 'pendiente';
+  revisarDuplicados(); pintarResumen(); pintarLista(); guardar();
+  document.getElementById('pk' + prev.id)?.scrollIntoView({ block: 'center' });
+}
+$('#btnAprobarVerdes').onclick = () => {
+  let n = 0; S.packets.forEach(pk => { if (estadoVisual(pk) === 'v') { pk.estado = 'aprobado'; n++; } });
+  pintarResumen(); pintarLista(); guardar(); toast(`${n} respuestas aprobadas`);
+};
+document.addEventListener('keydown', e => {
+  if ($('#paso2').classList.contains('oculto') || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (document.querySelector('.modal.abierto')) { if (e.key === 'Escape') cerrarModales(); return; }
+  const cards = [...document.querySelectorAll('#lista .card')]; if (!cards.length) return;
+  let i = cards.findIndex(c => +c.dataset.id === seleccion); if (i < 0) i = 0;
+  const pk = S.packets.find(p => p.id === +cards[i].dataset.id);
+  const k = e.key.toLowerCase();
+  if (k === 'j' || k === 'k') { const n = cards[Math.max(0, Math.min(cards.length - 1, i + (k === 'j' ? 1 : -1)))]; seleccion = +n.dataset.id; n.focus({ preventScroll: true }); n.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  else if (k === 'a' && !evaluar(pk).R.length) { pk.estado = 'aprobado'; repintar(pk); siguiente(pk); }
+  else if (k === 'r') { pk.estado = 'retenido'; repintar(pk); }
+});
+
+/* ---------------- Visor ---------------- */
+let visor = null;
+function cerrarModales() { document.querySelectorAll('.modal').forEach(m => m.classList.remove('abierto')); }
+document.querySelectorAll('[data-cerrar]').forEach(b => b.onclick = cerrarModales);
+document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m) cerrarModales(); }));
+function abrirImagen(src) { visor = null; $('#visorCont').innerHTML = `<img src="${src}">`; $('#vInfo').textContent = ''; $('#vAnt').classList.add('oculto'); $('#vSig').classList.add('oculto'); $('#mVisor').classList.add('abierto'); }
+async function abrirVisor(pk, j) {
+  visor = { pk, j }; $('#vAnt').classList.remove('oculto'); $('#vSig').classList.remove('oculto'); $('#mVisor').classList.add('abierto');
+  const g = pk.pages[j]; $('#vInfo').textContent = `${S.files[g.f].name} · página ${g.p} (${j + 1} de ${pk.pages.length})`;
+  $('#visorCont').innerHTML = '<div class="vacio">Cargando…</div>';
+  const c = await renderPagina(g.f, g.p, 110); $('#visorCont').innerHTML = ''; $('#visorCont').appendChild(c);
+}
+$('#vAnt').onclick = () => { if (visor && visor.j > 0) abrirVisor(visor.pk, visor.j - 1); };
+$('#vSig').onclick = () => { if (visor && visor.j < visor.pk.pages.length - 1) abrirVisor(visor.pk, visor.j + 1); };
+
+/* ---------------- Paso 3: exportar ---------------- */
+const limpiarNombreArchivo = s => String(s).normalize('NFC').replace(/[^\p{L}\p{N} ._-]/gu, '').replace(/\s+/g, ' ').trim();
+function rellenar(t, c) { return t.replaceAll('{NOMBRE}', c.nombre || '').replaceAll('{RADICADO}', c.radicado || '').replaceAll('{CEDULA}', c.cedula || '').replaceAll('{CUENTA}', CFG.cuenta); }
+$('#btnExportar').onclick = () => {
+  const c = conteos();
+  $('#expResumen').innerHTML = `<div><b>${c.ap}</b>se envían</div><div><b>${c.v + c.a}</b>sin aprobar</div><div><b>${c.r}</b>retenidas</div><div><b>${c.g}</b>descartadas</div>`;
+  const av = [];
+  if (c.v + c.a) av.push(`Hay <b>${c.v + c.a}</b> respuestas sin aprobar: no se envían, quedan en la carpeta <b>retenidos</b> del paquete.`);
+  if (!CFG.cuenta || !/@/.test(CFG.cuenta)) av.push('Falta el buzón de envío (paso 1).');
+  if (!CFG.asunto.trim()) av.push('Falta el asunto del correo (paso 1).');
+  $('#expAvisos').innerHTML = av.map(a => `<div class="aviso" style="display:block">${a}</div>`).join('');
+  const ej = S.packets.find(p => p.estado === 'aprobado');
+  $('#expCuenta').textContent = CFG.cuenta; $('#expAsunto').textContent = ej ? rellenar(CFG.asunto, ej.campos) : '';
+  $('#btnGenerar').disabled = !c.ap || !CFG.cuenta || !CFG.asunto.trim();
+  $('#expProg').classList.add('oculto'); $('#mExp').classList.add('abierto');
+};
+$('#btnGenerar').onclick = exportar;
+function csv(filas) { return '﻿' + filas.map(f => f.map(v => String(v ?? '').replace(/[;\r\n]+/g, ' ')).join(';')).join('\r\n') + '\r\n'; }
+async function exportar() {
+  const b = $('#btnGenerar'); b.disabled = true; $('#expProg').classList.remove('oculto');
+  const prog = (f, t) => { $('#expBarra').style.width = (f * 100) + '%'; $('#expTxt').textContent = t; };
+  try {
+    const carpeta = limpiarNombreArchivo('Teo Envia - ' + S.lote) || 'Teo Envia';
+    const zip = new JSZip(); const root = zip.folder(carpeta);
+    prog(0, 'Abriendo los PDF originales…');
+    const src = []; for (let f = 0; f < BYTES.length; f++) src[f] = await PDFLib.PDFDocument.load(BYTES[f], { ignoreEncryption: true });
+    const usados = new Set(); const envio = [['RADICADO', 'NOMBRE', 'CEDULA', 'CORREO', 'ARCHIVO_PDF']];
+    const control = [['ESTADO', 'RADICADO', 'NOMBRE', 'CEDULA', 'CORREO', 'ARCHIVO_PDF', 'HOJAS', 'ORIGEN', 'ALERTAS']];
+    const lista = S.packets.filter(p => p.estado !== 'descartado');
+    for (let i = 0; i < lista.length; i++) {
+      const pk = lista[i]; const c = pk.campos; const pags = pk.pages.filter(g => !g.x); if (!pags.length) continue;
+      prog(i / lista.length, `Armando PDF ${i + 1} de ${lista.length}…`);
+      const out = await PDFLib.PDFDocument.create();
+      let grupo = []; const vaciar = async () => { if (!grupo.length) return; const f = grupo[0].f; const cp = await out.copyPages(src[f], grupo.map(g => g.p - 1)); cp.forEach(p => out.addPage(p)); grupo = []; };
+      for (const g of pags) { if (grupo.length && grupo[0].f !== g.f) await vaciar(); grupo.push(g); } await vaciar();
+      const bytes = await out.save();
+      const base = limpiarNombreArchivo(((c.radicado || 'SIN-RADICADO').split(/\s+y\s+|[ ,]+/)[0]) + '_' + (c.cedula || 'SIN-CC')) || ('respuesta_' + (i + 1));
+      let nombre = base + '.pdf', k = 2; while (usados.has(nombre.toLowerCase())) nombre = `${base}_${k++}.pdf`; usados.add(nombre.toLowerCase());
+      const ev = evaluar(pk); const aprobado = pk.estado === 'aprobado';
+      root.file((aprobado ? 'pdf/' : 'retenidos/') + nombre, bytes);
+      if (aprobado) envio.push([c.radicado, c.nombre, c.cedula, c.correo, nombre]);
+      control.push([aprobado ? 'SE ENVIA' : (pk.sinOficio ? 'SIN OFICIO' : pk.estado === 'retenido' || ev.sev === 'r' ? 'RETENIDO' : 'SIN APROBAR'), c.radicado, c.nombre, c.cedula, c.correo, (aprobado ? 'pdf/' : 'retenidos/') + nombre, pags.length,
+        [...new Set(pags.map(g => S.files[g.f].name))].join(' + ') + ` pág. ${pags[0].p}-${pags[pags.length - 1].p}`, [...ev.R, ...ev.A].map(a => a.m).join(' | ')]);
+    }
+    prog(.92, 'Agregando el programa de envío…');
+    root.file('datos_envio.csv', csv(envio));
+    root.file('control.csv', csv(control));
+    root.file('config.json', JSON.stringify({ lote: S.lote, cuenta: CFG.cuenta, asunto: CFG.asunto, cuerpo: CFG.cuerpo, pausa_segundos: CFG.pausa, generado: new Date().toISOString() }, null, 2));
+    const ps = await (await fetch('plantillas/enviar.ps1', { cache: 'no-cache' })).text();
+    root.file('enviar.ps1', '﻿' + ps.replace(/\r?\n/g, '\r\n'));
+    root.file('1_PRUEBA.bat', '@echo off\r\npowershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0enviar.ps1" -Modo PRUEBA\r\n');
+    root.file('2_ENVIO_REAL.bat', '@echo off\r\npowershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0enviar.ps1" -Modo ENVIO\r\n');
+    root.file('LEEME.txt', '﻿' + [`TEO ENVÍA - ${S.lote}`, '', `Se envían: ${envio.length - 1} correos desde ${CFG.cuenta}.`, '',
+      'PASOS', '1. Descomprima esta carpeta en el PC que tiene Outlook de escritorio con el buzón de envío.', '2. Abra Outlook y espere a que diga "Conectado".',
+      '3. Doble clic en 1_PRUEBA.bat: envía 3 correos de prueba a su correo personal. Revise asunto, texto y adjunto.',
+      '4. Si la prueba está bien, doble clic en 2_ENVIO_REAL.bat y escriba ENVIAR.', '5. Deje Outlook abierto hasta que la Bandeja de salida quede vacía.', '',
+      'ARCHIVOS', '- pdf/: los documentos que se envían.', '- retenidos/: los que NO se envían (sin aprobar, retenidos o sin oficio).',
+      '- control.csv: todas las respuestas con su estado y alertas (ábralo con Excel).', '- registro_envios.csv: se crea al enviar; guarda fecha, hora y resultado de cada correo.', '',
+      'Si lo ejecuta otra vez, no se reenvían los correos que ya salieron.'].join('\r\n'));
+    prog(.95, 'Comprimiendo…');
+    const blob = await zip.generateAsync({ type: 'blob', compression: 'STORE' }, m => prog(.95 + m.percent / 2000, 'Comprimiendo…'));
+    descargar(blob, carpeta + '.zip');
+    S.packets.filter(p => p.estado === 'aprobado').forEach(aprenderLibreta);
+    await idbPut('kv', 'libreta', LIB); pintarLibreta();
+    S.exportado = Date.now(); guardar();
+    prog(1, `Listo: ${envio.length - 1} correos en el paquete. Revisa tus descargas.`);
+    $('#p3').className = 'paso hecho';
+  } catch (e) { console.error(e); alert('No se pudo generar el paquete:\n' + e.message); }
+  finally { b.disabled = false; }
+}
+function descargar(blob, nombre) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nombre; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000); }
+
+/* ---------------- Nueva tanda / reanudar ---------------- */
+$('#btnNueva').onclick = async () => {
+  if (!confirm('¿Empezar una tanda nueva? La tanda actual se borra de este navegador (los paquetes ya descargados no se afectan).')) return;
+  await idbPut('kv', 'proyecto', null); await idbClear('archivos'); S = null; BYTES = []; DOCS.length = 0; pendientes = []; pintarArchivos();
+  $('#prog').classList.add('oculto'); $('#lote').value = ''; irPaso(1); $('#p1').className = 'paso act'; $('#p2').className = 'paso';
+};
+async function reanudar() {
+  let P = null; try { P = await idbGet('kv', 'proyecto'); } catch (e) {}
+  if (!P || !P.packets?.length) return;
+  const av = $('#avisoGuardado');
+  av.innerHTML = `<span>Hay una tanda sin terminar: <b>${esc(P.lote)}</b> (${P.packets.length} respuestas, ${new Date(P.creado).toLocaleString('es-CO')}).</span><button class="pri mini" id="btnSeguir">Continuar</button><button class="mini" id="btnOlvidar">Descartar</button>`;
+  av.classList.remove('oculto');
+  $('#btnSeguir').onclick = async () => {
+    S = P; BYTES = []; for (let i = 0; i < S.files.length; i++) BYTES[i] = await idbGet('archivos', i);
+    if (BYTES.some(b => !b)) { alert('No se encontraron los PDF de la tanda guardada. Cárguelos de nuevo.'); return; }
+    av.classList.add('oculto'); irPaso(2);
+  };
+  $('#btnOlvidar').onclick = async () => { await idbPut('kv', 'proyecto', null); await idbClear('archivos'); av.classList.add('oculto'); };
+}
+
+/* ---------------- Tema ---------------- */
+$('#btnTema').onclick = () => { const cl = document.documentElement.classList.toggle('tema-claro'); localStorage.setItem('teodoro_tema', cl ? 'claro' : 'oscuro'); };
+
+pintarCfg(); cargarLibreta(); reanudar();
+window.__teo = { get S() { return S; }, evaluar, conteos };
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+TEO ENVÍA — instalación en envia.sistemateodoro.app
+=====================================================
+
+PASO 1. Crear el repositorio nuevo en GitHub
+  1. En github.com, botón "New repository".
+  2. Nombre: teo-envia   ·   Público   ·   Crear.
+  3. "uploading an existing file" → arrastra TODO el contenido de esta
+     carpeta (index.html, CNAME, teo-envia-extraer.js, plantillas/, vendor/).
+     Importante: que index.html quede en la raíz, no dentro de otra carpeta.
+  4. Commit changes.
+
+PASO 2. Activar GitHub Pages
+  1. En el repositorio: Settings → Pages.
+  2. Source: "Deploy from a branch" → Branch: main → carpeta / (root) → Save.
+  3. En "Custom domain" debe aparecer envia.sistemateodoro.app
+     (lo toma del archivo CNAME). Si no, escríbelo y Save.
+
+PASO 3. Registro DNS (donde compraste sistemateodoro.app)
+  Agrega un registro nuevo:
+     Tipo:   CNAME
+     Nombre: envia
+     Valor:  jeisonmaya-cpu.github.io
+     TTL:    automático
+  No toques los registros que ya existen (los de www).
+
+PASO 4. Esperar y activar https
+  - En 10 min a unas horas, Settings → Pages mostrará "DNS check successful".
+  - Marca "Enforce HTTPS" cuando se habilite.
+  - Listo: https://envia.sistemateodoro.app
+
+PASO 5. En Teodoro (www)
+  En home.html agrega la tarjeta "Teo Envía" apuntando a
+  https://envia.sistemateodoro.app
+
+PASO 6. En el PC que envía
+  Abre envia.sistemateodoro.app → "Importar libreta" → libreta_correos_inicial.json
+
+NUNCA subir a GitHub: la libreta de correos, los PDF escaneados ni los ZIP
+de envío. Tienen datos de ciudadanos.
