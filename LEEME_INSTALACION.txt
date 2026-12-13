@@ -28,7 +28,7 @@ PASO 4. Esperar y activar https
   - Marca "Enforce HTTPS" cuando se habilite.
   - Listo: https://envia.sistemateodoro.app
 
-PASO 5. En Teodoro (www)
+PASO 5. En Teodoro (sistemateodoro.app)
   En home.html agrega la tarjeta "Teo Envía" apuntando a
   https://envia.sistemateodoro.app
 
