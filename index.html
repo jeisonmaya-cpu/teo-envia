@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Teo Envía · Teodoro</title>
+<script>document.documentElement.classList.add('puerta-cerrada');</script>
 <script>try{if(localStorage.getItem('teodoro_tema')==='claro')document.documentElement.classList.add('tema-claro')}catch(e){}</script>
 <style>
 :root{
@@ -139,9 +140,38 @@ html.tema-claro .modal .caja{background:#fbf7ee}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 18px;border-radius:12px;z-index:80;box-shadow:var(--sombra);font-size:14px;opacity:0;transition:.25s;pointer-events:none}
 .toast.ver{opacity:1}
 kbd{background:var(--panel2);border:1px solid var(--borde);border-radius:5px;padding:0 5px;font-size:12px}
+/* Puerta: solo administradores de Teodoro */
+html.puerta-cerrada body > *:not(#puerta){display:none !important}
+#puerta{display:none;position:fixed;inset:0;z-index:999;align-items:center;justify-content:center;padding:20px;background:var(--ink)}
+html.puerta-cerrada #puerta{display:flex}
+#puerta .pz{width:min(380px,100%);background:var(--panel);border:1px solid var(--borde);border-radius:18px;padding:26px 24px;box-shadow:var(--sombra)}
+#puerta h1{margin:0 0 4px;font-size:22px}
+#puerta p{margin:0 0 16px;color:var(--suave);font-size:13.5px}
+#puerta label{display:block;font-size:12.5px;color:var(--suave);margin:10px 0 4px}
+#puerta .pz-btn{width:100%;margin-top:16px;background:var(--dorado);color:#1a1205;border:0;font-weight:700;padding:10px}
+#puerta .pz-msg{min-height:18px;margin-top:10px;font-size:13px;color:#f87171}
+#puerta .pz-msg.ok{color:var(--suave)}
+#puerta .pz-pie{margin-top:14px;font-size:12px;color:var(--suave);text-align:center}
+#puerta .pz-pie a{color:inherit}
 </style>
 </head>
 <body>
+<div id="puerta" role="dialog" aria-modal="true" aria-labelledby="pz-t">
+  <form class="pz" id="pz-form" autocomplete="on">
+    <h1 id="pz-t">Teo Envía</h1>
+    <p id="pz-sub">Ingrese con su cuenta de Teodoro. Solo para administradores.</p>
+    <div id="pz-campos">
+      <label for="pz-correo">Correo</label>
+      <input id="pz-correo" type="email" autocomplete="username" required>
+      <label for="pz-clave">Contraseña</label>
+      <input id="pz-clave" type="password" autocomplete="current-password" required>
+      <button class="pz-btn" id="pz-entrar" type="submit">Entrar</button>
+    </div>
+    <button class="pz-btn" id="pz-salir" type="button" hidden>Cerrar sesión</button>
+    <div class="pz-msg" id="pz-msg" role="status"></div>
+    <div class="pz-pie"><a href="https://sistemateodoro.app/">Volver a Teodoro</a></div>
+  </form>
+</div>
 <header class="top">
   <div class="logo">✉</div>
   <div class="titulo"><b>Teo Envía</b><small>Separa, revisa y prepara envíos masivos de oficios escaneados</small></div>
@@ -152,6 +182,7 @@ kbd{background:var(--panel2);border:1px solid var(--borde);border-radius:5px;pad
   </nav>
   <button class="icon" id="btnTema" title="Modo claro / oscuro">🌓</button>
   <a class="icon" href="https://sistemateodoro.app/" style="text-decoration:none;color:inherit;border:1px solid var(--borde);border-radius:10px;padding:7px 10px" title="Volver a Teodoro">⌂</a>
+  <button class="icon" id="btn-salir-top" type="button" title="Cerrar sesión" style="padding:7px 10px">Salir</button>
 </header>
 
 <main>
@@ -268,6 +299,59 @@ kbd{background:var(--panel2);border:1px solid var(--borde);border-radius:5px;pad
 
 <div class="toast" id="toast"></div>
 
+<script src="vendor/supabase-2.119.2.js"></script>
+<script>
+/* Puerta de Teo Envía: sesión de Teodoro (mismo Supabase) + teo_es_admin().
+   Es un subdominio aparte, así que la sesión de sistemateodoro.app no se comparte:
+   se ingresa una vez aquí y queda guardada en este navegador. */
+(function(){
+  var URL_SB = "https://bmurdtfztsltcgwsfbgf.supabase.co";
+  var KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJtdXJkdGZ6dHNsdGNnd3NmYmdmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODExMjU2NzYsImV4cCI6MjA5NjcwMTY3Nn0.2Md6ymram4kv82Lirk2ICl9ZOXUsI5Gve02q7FUCHvs";
+  var $ = function(id){ return document.getElementById(id); };
+  var html = document.documentElement;
+  function msg(t, ok){ var m=$("pz-msg"); m.textContent=t||""; m.className="pz-msg"+(ok?" ok":""); }
+  function abrir(){ html.classList.remove("puerta-cerrada"); }
+  function cerrar(modo){
+    html.classList.add("puerta-cerrada");
+    var negado = modo === "negado";
+    $("pz-campos").hidden = negado; $("pz-salir").hidden = !negado;
+    $("pz-sub").textContent = negado ? "Su cuenta no tiene permiso de administrador. Pídale acceso a Jeison Maya." :
+                                       "Ingrese con su cuenta de Teodoro. Solo para administradores.";
+  }
+  if (!window.supabase || !window.supabase.createClient) { cerrar(); msg("No se pudo cargar el acceso. Recargue con Ctrl + F5."); return; }
+  var sb = window.supabase.createClient(URL_SB, KEY);
+  window.__teoSb = sb;
+  function verificar(){
+    return sb.rpc("teo_es_admin").then(function(r){
+      if (r.error) throw r.error;
+      if (r.data === true) { abrir(); msg(""); } else { cerrar("negado"); msg(""); }
+    });
+  }
+  sb.auth.getSession().then(function(r){
+    var ses = r && r.data && r.data.session;
+    if (!ses) { cerrar(); return; }
+    msg("Verificando permisos…", true);
+    return verificar();
+  }).catch(function(){ cerrar(); msg("No se pudo verificar la sesión. Revise la conexión."); });
+
+  $("pz-form").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var c = $("pz-correo").value.trim(), k = $("pz-clave").value;
+    if (!c || !k) return;
+    $("pz-entrar").disabled = true; msg("Entrando…", true);
+    sb.auth.signInWithPassword({ email: c, password: k }).then(function(r){
+      if (r.error) throw r.error;
+      return verificar();
+    }).catch(function(e){
+      var t = String(e && e.message || e);
+      msg(/invalid login/i.test(t) ? "Correo o contraseña incorrectos." : "No se pudo entrar: " + t);
+    }).then(function(){ $("pz-entrar").disabled = false; $("pz-clave").value = ""; });
+  });
+  function salir(){ sb.auth.signOut().catch(function(){}).then(function(){ cerrar(); msg("Sesión cerrada.", true); }); }
+  $("pz-salir").addEventListener("click", salir);
+  var st = $("btn-salir-top"); if (st) st.addEventListener("click", salir);
+})();
+</script>
 <script src="vendor/tesseract.min.js"></script>
 <script src="vendor/pdf-lib.min.js"></script>
 <script src="vendor/jszip.min.js"></script>
