@@ -907,10 +907,23 @@ async function exportar() {
     S.packets.filter(p => p.estado === 'aprobado').forEach(aprenderLibreta);
     await idbPut('kv', 'libreta', LIB); pintarLibreta();
     S.exportado = Date.now(); guardar();
+    registrarPaquete(envio.length - 1, lista).catch(() => {});
     prog(1, `Listo: ${envio.length - 1} correos en el paquete. Revisa tus descargas.`);
     $('#p3').className = 'paso hecho';
   } catch (e) { console.error(e); alert('No se pudo generar el paquete:\n' + e.message); }
   finally { b.disabled = false; }
+}
+/* Estadísticas de Teodoro (privadas, solo admin): solo cifras del paquete, ningún dato de ciudadanos. */
+async function registrarPaquete(aprobados, lista) {
+  const sb = window.__teoSb; if (!sb) return;
+  const u = (await sb.auth.getUser()).data?.user; if (!u) return;
+  await sb.from('teo_envia_lotes').insert({
+    usuario: u.id, usuario_correo: u.email || null, lote: S.lote || null, buzon: CFG.cuenta || null, tipo: CFG.tipo || null,
+    total: S.packets.length, aprobados,
+    retenidos: lista.filter(p => p.estado !== 'aprobado').length,
+    descartados: S.packets.filter(p => p.estado === 'descartado').length,
+    paginas: S.packets.reduce((n, p) => n + p.pages.filter(g => !g.x).length, 0)
+  });
 }
 function descargar(blob, nombre) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nombre; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000); }
 
