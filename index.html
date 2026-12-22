@@ -140,7 +140,7 @@ html.tema-claro .modal .caja{background:#fbf7ee}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 18px;border-radius:12px;z-index:80;box-shadow:var(--sombra);font-size:14px;opacity:0;transition:.25s;pointer-events:none}
 .toast.ver{opacity:1}
 kbd{background:var(--panel2);border:1px solid var(--borde);border-radius:5px;padding:0 5px;font-size:12px}
-/* Puerta: solo administradores de Teodoro */
+/* Puerta: administradores de Teodoro y personas autorizadas */
 html.puerta-cerrada body > *:not(#puerta){display:none !important}
 #puerta{display:none;position:fixed;inset:0;z-index:999;align-items:center;justify-content:center;padding:20px;background:var(--ink)}
 html.puerta-cerrada #puerta{display:flex}
@@ -159,7 +159,7 @@ html.puerta-cerrada #puerta{display:flex}
 <div id="puerta" role="dialog" aria-modal="true" aria-labelledby="pz-t">
   <form class="pz" id="pz-form" autocomplete="on">
     <h1 id="pz-t">Teo Envía</h1>
-    <p id="pz-sub">Ingrese con su cuenta de Teodoro. Solo para administradores.</p>
+    <p id="pz-sub">Ingrese con su cuenta de Teodoro. Solo para personas autorizadas.</p>
     <div id="pz-campos">
       <label for="pz-correo">Correo</label>
       <input id="pz-correo" type="email" autocomplete="username" required>
@@ -301,7 +301,8 @@ html.puerta-cerrada #puerta{display:flex}
 
 <script src="vendor/supabase-2.119.2.js"></script>
 <script>
-/* Puerta de Teo Envía: sesión de Teodoro (mismo Supabase) + teo_es_admin().
+/* Puerta de Teo Envía: sesión de Teodoro (mismo Supabase) + teo_puede_enviar()
+   (administradores y personas de la lista teo_envia_autorizados).
    Es un subdominio aparte, así que la sesión de sistemateodoro.app no se comparte:
    se ingresa una vez aquí y queda guardada en este navegador. */
 (function(){
@@ -315,14 +316,17 @@ html.puerta-cerrada #puerta{display:flex}
     html.classList.add("puerta-cerrada");
     var negado = modo === "negado";
     $("pz-campos").hidden = negado; $("pz-salir").hidden = !negado;
-    $("pz-sub").textContent = negado ? "Su cuenta no tiene permiso de administrador. Pídale acceso a Jeison Maya." :
-                                       "Ingrese con su cuenta de Teodoro. Solo para administradores.";
+    $("pz-sub").textContent = negado ? "Su cuenta no tiene permiso para usar Teo Envía. Pídale acceso a Jeison Maya." :
+                                       "Ingrese con su cuenta de Teodoro. Solo para personas autorizadas.";
   }
   if (!window.supabase || !window.supabase.createClient) { cerrar(); msg("No se pudo cargar el acceso. Recargue con Ctrl + F5."); return; }
   var sb = window.supabase.createClient(URL_SB, KEY);
   window.__teoSb = sb;
   function verificar(){
-    return sb.rpc("teo_es_admin").then(function(r){
+    return sb.rpc("teo_puede_enviar").then(function(r){
+      // Si la función aún no está instalada en Supabase, se exige admin como antes
+      return r.error && r.error.code === "PGRST202" ? sb.rpc("teo_es_admin") : r;
+    }).then(function(r){
       if (r.error) throw r.error;
       if (r.data === true) { abrir(); msg(""); } else { cerrar("negado"); msg(""); }
     });
